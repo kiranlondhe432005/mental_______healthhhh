@@ -1,5 +1,5 @@
-import pkg from 'pg';
-import dotenv from 'dotenv';
+import pkg from "pg";
+import dotenv from "dotenv";
 
 dotenv.config();
 
@@ -11,3 +11,8 @@ export const pool = new Pool({
     rejectUnauthorized: false,
   },
 });
+
+pool
+  .connect()
+  .then(() => console.log("DB connected ✅"))
+  .catch((err) => console.error("❌ Database connection failed:", err.message));

@@ -4,7 +4,7 @@ import '../../navigation/routes.dart';
 
 class SupportLevelScreen extends StatefulWidget {
   final int questionid_5;
-  const SupportLevelScreen({Key? key,required this.questionid_5}) : super(key: key);
+  const SupportLevelScreen({super.key, required this.questionid_5});
 
   @override
   State<SupportLevelScreen> createState() => _SupportLevelScreenState();
@@ -12,14 +12,14 @@ class SupportLevelScreen extends StatefulWidget {
 
 class _SupportLevelScreenState extends State<SupportLevelScreen> {
   double _value = 3;
-  final Map<String,int> levelnumber={
-    "😟":1,
-    "😔":2,
-    "😄":3,
-    "🙂":4,
-    "🥰":5,
-
-};
+  final Map<String, int> levelnumber = {
+    "😟": 1,
+    "😔": 2,
+    "😐": 3, // Add this line
+    "😄": 3, // You can keep this or remove it based on your preference
+    "🙂": 4,
+    "🥰": 5,
+  };
   final List<String> emojis = ["😟", "😔", "😐", "🙂", "🥰"];
 
   @override
@@ -30,12 +30,20 @@ class _SupportLevelScreenState extends State<SupportLevelScreen> {
         elevation: 0,
         backgroundColor: Colors.white,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black, size: 20),
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: Colors.black,
+            size: 20,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           "Step 5 of 16",
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.grey),
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: Colors.grey,
+          ),
         ),
         centerTitle: true,
       ),
@@ -111,19 +119,23 @@ class _SupportLevelScreenState extends State<SupportLevelScreen> {
               width: double.infinity,
               height: 60,
               child: ElevatedButton(
-                onPressed: () async{
-                  final String userid='b8a13133-8b32-4b37-a9cb-74ad18992b85';
-                  final int questionid=widget.questionid_5;
-                  final int answer=levelnumber[emojis[_value.round()-1]]!;
-                  final success=await sendresponse(
-                
-                    questionIds: [questionid], 
-                    answers: [[answer]]);
-                    if(success){
-                       Navigator.pushNamed(context, Routes.m2sleep);
-                    }else{
-                       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to save response!')));
-                    }
+                onPressed: () async {
+                  final String userid = 'b8a13133-8b32-4b37-a9cb-74ad18992b85';
+                  final int questionid = widget.questionid_5;
+                  final int answer = levelnumber[emojis[_value.round() - 1]]!;
+                  final success = await sendresponse(
+                    questionIds: [questionid],
+                    answers: [
+                      [answer],
+                    ],
+                  );
+                  if (success) {
+                    Navigator.pushNamed(context, Routes.m2sleep);
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Failed to save response!')),
+                    );
+                  }
                   // Navigator.pushNamed(context, Routes.m2sleep);
                 },
                 style: ElevatedButton.styleFrom(
