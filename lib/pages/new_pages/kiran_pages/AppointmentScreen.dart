@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
-import 'notification_service.dart';
+import '../notification_service.dart';
 import 'select_package_screen.dart';
 
 class AppointmentScreen extends StatefulWidget {

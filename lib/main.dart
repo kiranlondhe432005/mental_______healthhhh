@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 import './navigation/routes.dart';
 import './navigation/route_generator.dart';
-import './pages/new_pages/AllRecordsScreen.dart';
-import './pages/new_pages/AppointmentScreen.dart';
-import './pages/new_pages/notification_service.dart';
-import './pages/new_pages/MedicalRecordsScreen.dart';
 
 // Define the navigator key globally
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await NotificationService.initialize();
+
   runApp(const MyApp());
 }
 

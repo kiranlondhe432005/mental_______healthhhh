@@ -1,4 +1,4 @@
-import 'package:firstproduction_pro/pages/new_pages/MedicalRecordsScreen.dart';
+import 'package:firstproduction_pro/pages/new_pages/kiran_pages/MedicalRecordsScreen.dart';
 import 'package:flutter/material.dart';
 import 'MedicalRecordsScreen.dart';
 

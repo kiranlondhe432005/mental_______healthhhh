@@ -31,7 +31,7 @@ class AllRecordsScreen extends StatelessWidget {
               ),
             ),
 
-            const Spacer(),
+            const SizedBox(height: 40),
 
             ElevatedButton(
               onPressed: () {

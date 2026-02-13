@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../main_screens/home_page_screen.dart';
+import '../../main_screens/home_page_screen.dart';
 
 class FinalScreen extends StatelessWidget {
   final String patientName;
